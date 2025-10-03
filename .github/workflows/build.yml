@@ -1,14 +1,9 @@
 name: Build
-on:
-  pull_request:
-  push:
-    branches:
-      - "development"
-
+on: push
 jobs:
   matrix:
     name: Generate matrix
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     outputs:
       matrix: ${{ steps.set-matrix.outputs.matrix }}
     steps:
@@ -26,7 +21,7 @@ jobs:
   build:
     needs: matrix
     name: ${{ matrix.name }}
-    runs-on: ${{ matrix.os }}
+    runs-on: puzl-ubuntu-latest
     strategy:
       matrix: ${{fromJSON(needs.matrix.outputs.matrix)}}
       fail-fast: false
